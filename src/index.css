@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@theme {
+  /* 品牌色：青绿渐变 + 近黑深空（参考图「眼神光检测」风格） */
+  --color-ink: #050709;
+  --color-ink-soft: #0a0d12;
+  --color-surface: #0e1218;
+  --color-surface-2: #151a22;
+  --color-line: #20262f;
+
+  --color-brand: #35e0d4; /* 青绿主色 */
+  --color-brand-soft: #5ce8b8; /* 偏绿 */
+  --color-brand-blue: #2b8fff; /* 亮蓝（数值/按钮） */
+  --color-brand-deep: #1f6fe0;
+  --color-accent: #ff5a7a;
+
+  --color-text: #f2f5f8;
+  --color-text-soft: #9aa4b2;
+  --color-text-dim: #5a6471;
+
+  --radius-card: 16px;
+
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* 近黑深空，极克制的冷调，不发蓝 */
+  background:
+    radial-gradient(900px 600px at 75% -15%, rgba(43, 143, 255, 0.06), transparent 60%),
+    radial-gradient(700px 500px at 5% 105%, rgba(53, 224, 212, 0.045), transparent 55%),
+    var(--color-ink);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 主内容底部留白：避开固定底部导航栏（含安全区） */
+.pb-nav {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 84px);
+}
+
+/* ===== 卡片：近黑、扁平、克制描边（参考图核心质感） ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-hover:active {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(53, 224, 212, 0.35);
+}
+
+/* 选中/高亮卡：极淡青绿描边，发光很克制 */
+.glow-edge {
+  border: 1px solid rgba(53, 224, 212, 0.3);
+  box-shadow: 0 0 16px rgba(53, 224, 212, 0.1);
+}
+
+/* 主按钮：亮蓝渐变（参考图快门/CTA色） */
+.btn-brand {
+  background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-deep));
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(43, 143, 255, 0.28);
+}
+.btn-brand:active {
+  transform: scale(0.98);
+}
+
+/* 青绿按钮（次级强调，少用） */
+.btn-teal {
+  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-soft));
+  color: #04201d;
+  font-weight: 600;
+}
+
+/* 标题文字渐变：青 → 绿松石（参考图大标题） */
+.text-gradient {
+  background: linear-gradient(110deg, var(--color-brand), var(--color-brand-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 数值高亮（如评分、参数值），亮青蓝 */
+.text-value {
+  color: var(--color-brand);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.32s ease both;
+}
